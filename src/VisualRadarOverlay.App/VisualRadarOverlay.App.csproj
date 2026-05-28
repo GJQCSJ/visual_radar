@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\VisualRadarOverlay.Capture\VisualRadarOverlay.Capture.csproj" />
+    <ProjectReference Include="..\VisualRadarOverlay.Vision\VisualRadarOverlay.Vision.csproj" />
+    <ProjectReference Include="..\VisualRadarOverlay.Tracking\VisualRadarOverlay.Tracking.csproj" />
+    <ProjectReference Include="..\VisualRadarOverlay.Overlay\VisualRadarOverlay.Overlay.csproj" />
+    <ProjectReference Include="..\VisualRadarOverlay.Diagnostics\VisualRadarOverlay.Diagnostics.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

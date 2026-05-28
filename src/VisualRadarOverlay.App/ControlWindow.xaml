@@ -1,0 +1,122 @@
+<Window x:Class="VisualRadarOverlay.App.ControlWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Visual Radar Control"
+        Width="480"
+        Height="420"
+        MinWidth="480"
+        MinHeight="420"
+        Topmost="True"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Capture Source"
+                   FontWeight="SemiBold" />
+
+        <ComboBox x:Name="InputKindComboBox"
+                  Grid.Row="1"
+                  Margin="0,8,0,0"
+                  SelectionChanged="OnInputKindChanged" />
+
+        <TextBlock Grid.Row="2"
+                   Margin="0,16,0,0"
+                   Text="Video File"
+                   FontWeight="SemiBold" />
+
+        <Grid Grid.Row="3"
+              Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="VideoPathTextBox"
+                     MinHeight="30"
+                     VerticalContentAlignment="Center" />
+
+            <Button x:Name="BrowseButton"
+                    Grid.Column="1"
+                    Margin="8,0,0,0"
+                    Padding="16,4"
+                    Click="OnBrowseVideoClicked"
+                    Content="Browse" />
+        </Grid>
+
+        <WrapPanel Grid.Row="4"
+                   Margin="0,16,0,0">
+            <CheckBox x:Name="LoopVideoCheckBox"
+                      Margin="0,0,16,8"
+                      Content="Loop video" />
+            <CheckBox x:Name="ShowTentativeCheckBox"
+                      Margin="0,0,16,8"
+                      Content="Show tentative tracks" />
+            <CheckBox x:Name="ShowLostCheckBox"
+                      Margin="0,0,16,8"
+                      Content="Show lost tracks" />
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Margin="0,2,8,0"
+                           VerticalAlignment="Center"
+                           Text="Max visible tracks" />
+                <TextBox x:Name="MaxVisibleTracksTextBox"
+                         Width="60"
+                         MinHeight="28"
+                         VerticalContentAlignment="Center" />
+            </StackPanel>
+
+            <StackPanel Margin="16,0,0,0"
+                        Orientation="Horizontal">
+                <TextBlock Margin="0,2,8,0"
+                           VerticalAlignment="Center"
+                           Text="Debug image stride" />
+                <TextBox x:Name="DebugImageStrideTextBox"
+                         Width="60"
+                         MinHeight="28"
+                         VerticalContentAlignment="Center" />
+            </StackPanel>
+        </WrapPanel>
+
+        <TextBox x:Name="StatusTextBox"
+                 Grid.Row="5"
+                 Margin="0,16,0,0"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto"
+                 IsReadOnly="True"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap" />
+
+        <StackPanel Grid.Row="6"
+                    Margin="0,16,0,0"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button x:Name="OpenDebugButton"
+                    Margin="0,0,8,0"
+                    Padding="16,6"
+                    Click="OnOpenDebugFolderClicked"
+                    Content="Open Debug Folder" />
+            <Button x:Name="StartButton"
+                    Margin="0,0,8,0"
+                    Padding="16,6"
+                    Click="OnStartClicked"
+                    Content="Start" />
+            <Button x:Name="StopButton"
+                    Margin="0,0,8,0"
+                    Padding="16,6"
+                    Click="OnStopClicked"
+                    Content="Stop" />
+            <Button Padding="16,6"
+                    Click="OnCloseAppClicked"
+                    Content="Close App" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,34 @@
+# Code-only repository snapshot
+# Keep solution, source, and tests under version control.
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# IDE / local workspace state
+.vs/
+.sixth/
+*.user
+*.suo
+*.cache
+*.lscache
+*.tmp
+visual_radar.code-workspace
+
+# Validation screenshots / recordings kept at repo root
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp4
+/*.mov
+/*.avi
+/*.mkv
+
+# Documentation excluded from this code-only snapshot
+/docs/
+/README.md
+/visual_radar_project_plan.md
+
+# Test and runtime logs
+*.log
